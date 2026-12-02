@@ -1,115 +1,459 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101014">
-  <title>Estúdio — Criador de imagens</title>
-  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=enAzmB6CoreP0vN89BPoZIv9-Daoz0dfOT3UqrCNi9BBQsKebZs3vQX2rqnuxTqOapwQW3Iv7Ox7FrxKIxbSRg" charset="UTF-8"></script><style>
-    :root{color-scheme:dark;--bg:#101014;--panel:#19191f;--panel2:#202027;--line:#303039;--text:#f7f6fb;--muted:#a4a1b1;--pink:#ff4fbd;--violet:#8b72ff;--mint:#8df2d3}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#392044 0,transparent 36%),radial-gradient(ellipse at 95% 90%,#202d4a 0,transparent 40%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
-    button,textarea,select{font:inherit}.shell{width:min(1200px,100% - 36px);margin:auto;padding:32px 0 44px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--pink),var(--violet));display:grid;place-items:center;font-size:22px;box-shadow:0 8px 30px #b23fba55}.brand h1{font-size:18px;letter-spacing:.2px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.secure{display:flex;align-items:center;gap:8px;padding:8px 11px;background:#ffffff09;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}.secure span{color:var(--mint)}
-    .layout{display:grid;grid-template-columns:minmax(280px,370px) minmax(0,1fr);gap:20px;align-items:start}.panel{background:linear-gradient(145deg,#1b1b22ed,#15151beF);border:1px solid #ffffff14;border-radius:22px;box-shadow:0 20px 60px #0003}.controls{padding:24px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--pink);font-weight:800;margin:0 0 10px}.title{font-size:24px;line-height:1.18;margin:0 0 8px}.intro{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 24px}.label{display:block;font-size:12px;font-weight:700;margin:17px 0 8px}.hint{font-weight:400;color:var(--muted);float:right}.prompt{width:100%;min-height:128px;resize:vertical;background:#101015;border:1px solid var(--line);border-radius:13px;color:var(--text);padding:13px;line-height:1.45;outline:none}.prompt:focus,select:focus{border-color:#a17aff;box-shadow:0 0 0 3px #8b72ff22}.prompt::placeholder{color:#777483}.select{width:100%;height:44px;padding:0 12px;background:#101015;border:1px solid var(--line);border-radius:11px;color:var(--text);outline:none}.row{display:grid;grid-template-columns:1fr 1fr;gap:11px}.privacy{display:flex;align-items:flex-start;gap:10px;margin-top:16px;padding:12px;background:#8df2d30b;border:1px solid #8df2d322;border-radius:12px;color:var(--muted);font-size:12px;line-height:1.45}.privacy input{accent-color:#8df2d3;width:16px;height:16px;flex:none;margin:1px 0 0}.privacy strong{color:var(--text)}.api-note{font-size:11px;color:var(--muted);margin:10px 0 0}.generate{width:100%;min-height:49px;border:0;border-radius:13px;margin-top:19px;color:#17121c;font-weight:850;cursor:pointer;background:linear-gradient(100deg,#ff71c5,#a994ff 65%,#88e9d0);box-shadow:0 8px 24px #bd55db33;transition:transform .18s,filter .18s}.generate:hover{transform:translateY(-1px);filter:brightness(1.07)}.generate:disabled{opacity:.65;cursor:wait;transform:none}.fine{font-size:11px;line-height:1.5;color:#858291;margin:12px 2px 0}
-    .canvas{min-height:620px;overflow:hidden;display:flex;flex-direction:column}.canvas-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #ffffff10}.canvas-head strong{font-size:13px}.canvas-head span{font-size:11px;color:var(--muted)}.stage{min-height:560px;flex:1;display:grid;place-items:center;padding:20px;position:relative;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:28px 28px}.empty{text-align:center;max-width:300px;padding:24px}.empty .orb{width:78px;height:78px;margin:0 auto 18px;border:1px solid #ffffff1a;border-radius:25px;background:linear-gradient(140deg,#ff4fbd22,#8b72ff22);display:grid;place-items:center;font-size:34px}.empty h2{font-size:16px;margin:0 0 7px}.empty p{font-size:12px;line-height:1.55;color:var(--muted);margin:0}.result{display:none;max-width:100%;max-height:70vh;border-radius:14px;box-shadow:0 15px 50px #0008;object-fit:contain}.status{display:none;position:absolute;left:18px;right:18px;bottom:18px;padding:11px 14px;border-radius:11px;background:#101014eF;border:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}.status.error{color:#ffaaa9;border-color:#ffaaa944}.spinner{display:inline-block;width:13px;height:13px;border:2px solid #ffffff40;border-top-color:var(--pink);border-radius:50%;vertical-align:-2px;margin-right:8px;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.actions{display:none;gap:9px;padding:14px 18px;border-top:1px solid #ffffff10}.action{border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:#ffffff08;color:var(--text);text-decoration:none;font-size:12px;font-weight:700;cursor:pointer}.action.primary{background:#ffffff15}
-    @media(max-width:800px){.shell{width:min(100% - 24px,620px);padding-top:20px}.layout{grid-template-columns:1fr}.controls{padding:20px}.canvas{min-height:440px}.stage{min-height:390px}.result{max-height:60vh}.top{margin-bottom:18px}}
-    @media(max-width:430px){.shell{width:calc(100% - 18px)}.secure{font-size:0;gap:0}.secure span{font-size:14px}.title{font-size:21px}.row{gap:8px}.controls{padding:17px}.canvas-head{padding:15px}}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estúdio IA Compacto</title>
+    <!-- Carregando Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Inter para estética moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        zinc: {
+                            850: '#1f1f22',
+                            925: '#121214',
+                            950: '#09090b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-  <main class="shell">
-    <header class="top">
-      <div class="brand"><div class="logo" aria-hidden="true">✦</div><div><h1>Estúdio Pollinations</h1><p>Transforme ideias em imagens</p></div></div>
-      <div class="secure"><span>●</span>&nbsp; conexão protegida</div>
-    </header>
-    <section class="layout">
-      <form class="panel controls" id="form">
-        <p class="eyebrow">Seu próximo visual</p>
-        <h2 class="title">Imagine. Escreva. Crie.</h2>
-        <p class="intro">Descreva a imagem com detalhes — tema, cenário, iluminação e estilo ajudam a chegar mais perto do que você imaginou.</p>
-        <label class="label" for="prompt">Prompt <span class="hint" id="count">0/1000</span></label>
-        <textarea class="prompt" id="prompt" maxlength="1000" placeholder="Ex.: Uma raposa astronauta explorando uma floresta bioluminescente, arte digital cinematográfica, luz azul e lilás…" required></textarea>
-        <div class="row">
-          <div><label class="label" for="ratio">Proporção</label><select class="select" id="ratio"><option value="1024x1024">Quadrado · 1:1</option><option value="1024x768">Paisagem · 4:3</option><option value="768x1024">Retrato · 3:4</option><option value="1280x720">Tela · 16:9</option><option value="720x1280">Vertical · 9:16</option></select></div>
-          <div><label class="label" for="model">Modelo</label><select class="select" id="model"><option value="flux">FLUX (Pollinations)</option></select></div>
-        </div>
-        <label class="privacy"><input id="privateMode" type="checkbox" checked><span><strong>Não publicar em feeds públicos</strong><br>Envia o parâmetro de privacidade private=true para a API.</span></label>
-        <p class="api-note">API: Pollinations · sem chave de API neste endpoint. A disponibilidade e os limites gratuitos podem mudar.</p>
-        <button class="generate" id="generate" type="submit">✦ &nbsp; Criar imagem</button>
-        <p class="fine">O modo privado evita a publicação no feed conforme a opção da API, mas não significa que o provedor não processe ou retenha a solicitação. Não envie dados pessoais ou confidenciais.</p>
-      </form>
-      <section class="panel canvas" aria-label="Prévia da imagem">
-        <div class="canvas-head"><strong>Prévia da criação</strong><span id="dimensions">1024 × 1024</span></div>
-        <div class="stage" id="stage">
-          <div class="empty" id="empty"><div class="orb">✧</div><h2>Sua próxima criação começa aqui</h2><p>Escreva uma descrição e toque em “Criar imagem”. O resultado aparece neste espaço.</p></div>
-          <img class="result" id="result" alt="Imagem gerada a partir do prompt">
-          <div class="status" id="status" role="status"></div>
-        </div>
-        <div class="actions" id="actions"><a class="action primary" id="download" download="criacao-pollinations.png">↓ &nbsp; Baixar imagem</a><button class="action" id="newImage" type="button">↻ &nbsp; Nova variação</button></div>
-      </section>
-    </section>
-  </main>
-<script>
-  const form = document.querySelector('#form');
-  const promptInput = document.querySelector('#prompt');
-  const ratioSelect = document.querySelector('#ratio');
-  const modelSelect = document.querySelector('#model');
-  const generateBtn = document.querySelector('#generate');
-  const result = document.querySelector('#result');
-  const empty = document.querySelector('#empty');
-  const statusBox = document.querySelector('#status');
-  const actions = document.querySelector('#actions');
-  const download = document.querySelector('#download');
-  let currentBlobUrl = '';
-  let lastSeed = Math.floor(Math.random() * 1000000000);
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex items-center justify-center p-3 sm:p-4 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
 
-  promptInput.addEventListener('input', () => document.querySelector('#count').textContent = `${promptInput.value.length}/1000`);
-  ratioSelect.addEventListener('change', () => document.querySelector('#dimensions').textContent = ratioSelect.value.replace('x',' × '));
-  function showStatus(text, error=false, loading=false) {
-    statusBox.innerHTML = loading ? `<span class="spinner"></span>${text}` : text;
-    statusBox.className = 'status' + (error ? ' error' : '');
-    statusBox.style.display = 'block';
-  }
+    <!-- Container Principal Ultra-Compacto -->
+    <main class="w-full max-w-[420px] bg-zinc-900/95 border border-zinc-800/90 rounded-2xl shadow-2xl overflow-hidden backdrop-blur-md">
+        
+        <!-- Cabeçalho Discreto com Badge de Privacidade -->
+        <header class="px-3.5 py-2.5 border-b border-zinc-800/80 flex items-center justify-between gap-2 bg-zinc-925/60">
+            <div class="flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.8)]"></div>
+                <h1 class="text-xs font-semibold tracking-tight text-zinc-100">PixelGen IA</h1>
+            </div>
+            
+            <!-- Badge de Modo Privado -->
+            <span title="Parâmetros private=true, nofeed=true e enhance=false ativos na API" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                <svg class="w-2.5 h-2.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                <span class="truncate">Privado • Sem Feed Público</span>
+            </span>
+        </header>
 
-  async function createImage() {
-    const prompt = promptInput.value.trim();
-    if (!prompt) { promptInput.focus(); showStatus('Escreva uma descrição para sua imagem.', true); return; }
-    const [width,height] = ratioSelect.value.split('x');
-    lastSeed = Math.floor(Math.random() * 1000000000);
-    const url = new URL(`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}`);
-    url.searchParams.set('model', modelSelect.value);
-    url.searchParams.set('width', width);
-    url.searchParams.set('height', height);
-    url.searchParams.set('seed', lastSeed);
-    if (document.querySelector('#privateMode').checked) url.searchParams.set('private', 'true');
-    generateBtn.disabled = true;
-    generateBtn.textContent = 'Gerando sua imagem…';
-    showStatus('A imagem está sendo criada. Isso pode levar alguns instantes.', false, true);
-    try {
-      const response = await fetch(url.toString());
-      if (!response.ok) {
-        let details = '';
-        try { details = await response.text(); } catch {}
-        throw new Error(`A API respondeu com erro (${response.status}). ${details.slice(0,160)}`);
-      }
-      const blob = await response.blob();
-      if (!blob.type.startsWith('image/')) throw new Error('A resposta não veio como imagem. Tente novamente com outra descrição.');
-      if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
-      currentBlobUrl = URL.createObjectURL(blob);
-      result.src = currentBlobUrl;
-      result.style.display = 'block';
-      empty.style.display = 'none';
-      actions.style.display = 'flex';
-      download.href = currentBlobUrl;
-      statusBox.style.display = 'none';
-    } catch (error) {
-      showStatus(error.message || 'Não foi possível gerar a imagem. Verifique sua conexão e tente de novo.', true);
-    } finally {
-      generateBtn.disabled = false;
-      generateBtn.innerHTML = '✦ &nbsp; Criar imagem';
-    }
-  }
-  form.addEventListener('submit', event => { event.preventDefault(); createImage(); });
-  document.querySelector('#newImage').addEventListener('click', createImage);
-</script>
+        <!-- Corpo do Aplicativo -->
+        <div class="p-3 space-y-2.5">
+            
+            <!-- Formulário de Entrada Compacto -->
+            <form id="generatorForm" class="space-y-2">
+                <div class="relative flex gap-1.5">
+                    <textarea 
+                        id="promptInput" 
+                        rows="2" 
+                        required
+                        placeholder="Descreva sua imagem inédita... (ex: gato astronauta cyberpunk)"
+                        class="flex-1 bg-zinc-950/80 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-indigo-500/70 focus:ring-1 focus:ring-indigo-500/50 resize-none transition-all leading-relaxed"
+                    ></textarea>
+                    
+                    <!-- Botão Principal -->
+                    <button 
+                        type="submit" 
+                        id="generateBtn"
+                        class="bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-xs font-medium px-3.5 rounded-xl shadow-lg shadow-indigo-600/20 transition-all flex flex-col items-center justify-center gap-1 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+                    >
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span>Gerar</span>
+                    </button>
+                </div>
+
+                <!-- Barra de Ferramentas em Linha Única: Proporção + Modelo + Chave API -->
+                <div class="flex items-center justify-between gap-1.5">
+                    <!-- Seletor Discreto de Proporção -->
+                    <div class="inline-flex bg-zinc-950/90 p-0.5 rounded-lg border border-zinc-800/80" role="group" aria-label="Proporção da imagem">
+                        <button type="button" data-ratio="1:1" class="ratio-btn active px-2 py-1 rounded-md text-[11px] font-medium transition-all bg-zinc-800 text-white shadow-sm cursor-pointer">
+                            1:1
+                        </button>
+                        <button type="button" data-ratio="16:9" class="ratio-btn px-2 py-1 rounded-md text-[11px] font-medium text-zinc-400 hover:text-zinc-200 transition-all cursor-pointer">
+                            16:9
+                        </button>
+                        <button type="button" data-ratio="9:16" class="ratio-btn px-2 py-1 rounded-md text-[11px] font-medium text-zinc-400 hover:text-zinc-200 transition-all cursor-pointer">
+                            9:16
+                        </button>
+                    </div>
+
+                    <!-- Seletor de Modelos Reais Pollinations -->
+                    <div class="flex-1">
+                        <select 
+                            id="modelSelect" 
+                            aria-label="Modelo de IA"
+                            class="w-full bg-zinc-950/90 border border-zinc-800/80 rounded-lg px-2 py-1 text-[11px] font-medium text-zinc-200 focus:outline-none focus:border-indigo-500/70 cursor-pointer"
+                        >
+                            <option value="flux">Flux (Padrão)</option>
+                            <option value="zimage">Z-Image Turbo</option>
+                            <option value="turbo">Turbo Rápido</option>
+                        </select>
+                    </div>
+
+                    <!-- Botão Discreto para Chave API Opcional -->
+                    <button 
+                        type="button" 
+                        id="toggleKeyBtn"
+                        title="Configurar Chave API Opcional (enter.pollinations.ai)"
+                        class="p-1.5 rounded-lg bg-zinc-950/90 border border-zinc-800/80 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 transition-all cursor-pointer relative"
+                    >
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                        </svg>
+                        <span id="keyActiveDot" class="hidden absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    </button>
+                </div>
+
+                <!-- Campo Retrátil para Chave API Opcional -->
+                <div id="apiKeyDrawer" class="hidden pt-0.5">
+                    <div class="flex items-center gap-1.5 bg-zinc-950/90 border border-zinc-800/90 rounded-lg px-2.5 py-1.5">
+                        <input 
+                            type="password" 
+                            id="apiKeyInput" 
+                            placeholder="Chave API opcional (enter.pollinations.ai)..."
+                            class="flex-1 bg-transparent text-[11px] text-zinc-200 placeholder-zinc-500 focus:outline-none"
+                        />
+                        <button 
+                            type="button" 
+                            id="clearKeyBtn" 
+                            class="text-[10px] text-zinc-500 hover:text-zinc-300 px-1 cursor-pointer"
+                        >
+                            Limpar
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Mensagem de Erro / Notificação Discreta -->
+            <div id="statusToast" class="hidden px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-red-500/10 border border-red-500/20 text-red-400 flex items-center justify-between">
+                <span id="statusText" class="truncate">Erro ao gerar imagem.</span>
+                <button type="button" id="closeToast" class="text-red-400 hover:text-red-300 ml-2 font-bold cursor-pointer">&times;</button>
+            </div>
+
+            <!-- Área de Visualização da Imagem -->
+            <div id="previewContainer" class="relative w-full aspect-square max-h-[320px] bg-zinc-950/95 border border-zinc-800/80 rounded-xl overflow-hidden flex items-center justify-center transition-all duration-300">
+                
+                <!-- Estado Inicial (Placeholder) -->
+                <div id="emptyState" class="text-center p-4 space-y-1.5">
+                    <div class="w-9 h-9 mx-auto rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-500">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                        </svg>
+                    </div>
+                    <p class="text-[11px] text-zinc-500">Geração real sob demanda • Sem imagens prontas</p>
+                </div>
+
+                <!-- Estado de Carregamento -->
+                <div id="loadingState" class="hidden absolute inset-0 bg-zinc-950/90 backdrop-blur-sm flex flex-col items-center justify-center gap-2.5 z-10">
+                    <div class="w-7 h-7 border-2 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin"></div>
+                    <p id="loadingText" class="text-[11px] font-medium text-zinc-300 tracking-wide">Gerando imagem inédita...</p>
+                </div>
+
+                <!-- Imagem Resultante -->
+                <img 
+                    id="resultImage" 
+                    alt="Imagem inédita gerada por IA" 
+                    class="hidden w-full h-full object-contain transition-opacity duration-300 opacity-0"
+                />
+            </div>
+
+            <!-- Barra de Ações Pós-Geração -->
+            <div id="actionBar" class="hidden flex items-center justify-between gap-1.5 pt-0.5">
+                <!-- Exibição da Seed Ativa -->
+                <div class="px-2 py-1.5 rounded-lg bg-zinc-950/80 border border-zinc-800/80 text-[10px] font-mono text-zinc-400 truncate">
+                    Seed: <span id="activeSeedLabel" class="text-zinc-200">-</span>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button 
+                        type="button" 
+                        id="variationBtn"
+                        class="flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-lg text-[11px] font-medium bg-zinc-800/90 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/60 transition-all active:scale-[0.98] cursor-pointer"
+                    >
+                        <svg class="w-3 h-3 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>Nova Seed</span>
+                    </button>
+
+                    <button 
+                        type="button" 
+                        id="downloadBtn"
+                        class="flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-lg text-[11px] font-medium bg-zinc-100 hover:bg-white text-zinc-950 transition-all active:scale-[0.98] cursor-pointer shadow-sm"
+                    >
+                        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        <span>Baixar</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Lógica da API Pollinations.ai (Geração Real + Anti-Cache + Fallback) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Referências do DOM
+            const form = document.getElementById('generatorForm');
+            const promptInput = document.getElementById('promptInput');
+            const ratioButtons = document.querySelectorAll('.ratio-btn');
+            const modelSelect = document.getElementById('modelSelect');
+            const toggleKeyBtn = document.getElementById('toggleKeyBtn');
+            const apiKeyDrawer = document.getElementById('apiKeyDrawer');
+            const apiKeyInput = document.getElementById('apiKeyInput');
+            const clearKeyBtn = document.getElementById('clearKeyBtn');
+            const keyActiveDot = document.getElementById('keyActiveDot');
+            
+            const generateBtn = document.getElementById('generateBtn');
+            const previewContainer = document.getElementById('previewContainer');
+            const emptyState = document.getElementById('emptyState');
+            const loadingState = document.getElementById('loadingState');
+            const loadingText = document.getElementById('loadingText');
+            const resultImage = document.getElementById('resultImage');
+            
+            const actionBar = document.getElementById('actionBar');
+            const activeSeedLabel = document.getElementById('activeSeedLabel');
+            const variationBtn = document.getElementById('variationBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            
+            const statusToast = document.getElementById('statusToast');
+            const statusText = document.getElementById('statusText');
+            const closeToast = document.getElementById('closeToast');
+
+            // Estado da aplicação
+            let currentRatio = '1:1';
+            let currentBlobUrl = '';
+            let currentSeed = null;
+            let lastPrompt = '';
+            const STORAGE_KEY = 'pollinations_custom_api_key';
+
+            // Configuração de dimensões por proporção
+            const dimensionsMap = {
+                '1:1': { width: 1024, height: 1024, aspectClass: 'aspect-square max-h-[320px]' },
+                '16:9': { width: 1280, height: 720, aspectClass: 'aspect-video max-h-[240px]' },
+                '9:16': { width: 720, height: 1280, aspectClass: 'aspect-[9/16] max-h-[320px] mx-auto' }
+            };
+
+            // Carrega chave API salva no localStorage, se existir
+            const savedKey = localStorage.getItem(STORAGE_KEY) || '';
+            if (savedKey) {
+                apiKeyInput.value = savedKey;
+                keyActiveDot.classList.remove('hidden');
+            }
+
+            // Alterna visualização do campo de chave API
+            toggleKeyBtn.addEventListener('click', () => {
+                apiKeyDrawer.classList.toggle('hidden');
+                if (!apiKeyDrawer.classList.contains('hidden')) {
+                    apiKeyInput.focus();
+                }
+            });
+
+            // Salva chave API automaticamente ao digitar
+            apiKeyInput.addEventListener('input', () => {
+                const val = apiKeyInput.value.trim();
+                if (val) {
+                    localStorage.setItem(STORAGE_KEY, val);
+                    keyActiveDot.classList.remove('hidden');
+                } else {
+                    localStorage.removeItem(STORAGE_KEY);
+                    keyActiveDot.classList.add('hidden');
+                }
+            });
+
+            clearKeyBtn.addEventListener('click', () => {
+                apiKeyInput.value = '';
+                localStorage.removeItem(STORAGE_KEY);
+                keyActiveDot.classList.add('hidden');
+            });
+
+            // Notificações discretas
+            function showMessage(msg, isError = true) {
+                statusText.textContent = msg;
+                statusToast.classList.remove('hidden', 'bg-red-500/10', 'border-red-500/20', 'text-red-400', 'bg-emerald-500/10', 'border-emerald-500/20', 'text-emerald-400');
+                if (isError) {
+                    statusToast.classList.add('bg-red-500/10', 'border-red-500/20', 'text-red-400');
+                } else {
+                    statusToast.classList.add('bg-emerald-500/10', 'border-emerald-500/20', 'text-emerald-400');
+                }
+            }
+
+            closeToast.addEventListener('click', () => statusToast.classList.add('hidden'));
+
+            // Seleção de proporção
+            ratioButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    ratioButtons.forEach(b => {
+                        b.classList.remove('bg-zinc-800', 'text-white', 'shadow-sm');
+                        b.classList.add('text-zinc-400');
+                    });
+                    btn.classList.remove('text-zinc-400');
+                    btn.classList.add('bg-zinc-800', 'text-white', 'shadow-sm');
+
+                    currentRatio = btn.dataset.ratio;
+                    previewContainer.className = `relative w-full bg-zinc-950/95 border border-zinc-800/80 rounded-xl overflow-hidden flex items-center justify-center transition-all duration-300 ${dimensionsMap[currentRatio].aspectClass}`;
+                });
+            });
+
+            // Constrói URL com parâmetros rígidos de privacidade, modelo e anti-cache
+            function buildEndpointUrls(promptText, seed) {
+                const encodedPrompt = encodeURIComponent(promptText.trim());
+                const { width, height } = dimensionsMap[currentRatio];
+                const model = modelSelect.value;
+                const apiKey = apiKeyInput.value.trim();
+                const cacheBuster = Date.now();
+
+                const params = new URLSearchParams({
+                    model: model,
+                    width: width,
+                    height: height,
+                    seed: seed,
+                    nologo: 'true',
+                    private: 'true',
+                    nofeed: 'true',
+                    enhance: 'false',
+                    _t: cacheBuster
+                });
+
+                if (apiKey) {
+                    params.set('key', apiKey);
+                }
+
+                const queryString = params.toString();
+
+                return {
+                    primary: `https://gen.pollinations.ai/image/${encodedPrompt}?${queryString}`,
+                    fallback: `https://image.pollinations.ai/prompt/${encodedPrompt}?${queryString}`
+                };
+            }
+
+            // Busca a imagem como Blob real garantindo que não venha de cache nem página HTML de erro
+            async function fetchRealImageBlob(url) {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    cache: 'no-store'
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const contentType = response.headers.get('content-type') || '';
+                if (!contentType.startsWith('image/')) {
+                    throw new Error('Resposta inválida (não é imagem)');
+                }
+
+                return await response.blob();
+            }
+
+            // Fluxo principal de geração
+            async function generateImage(promptToUse) {
+                if (!promptToUse || !promptToUse.trim()) {
+                    showMessage('Digite uma descrição para gerar a imagem.');
+                    promptInput.focus();
+                    return;
+                }
+
+                statusToast.classList.add('hidden');
+                lastPrompt = promptToUse.trim();
+
+                // Gera seed inédita a cada clique para impedir imagens repetidas da comunidade
+                const freshSeed = Math.floor(Math.random() * 2147483647);
+                const urls = buildEndpointUrls(lastPrompt, freshSeed);
+
+                // UI de carregamento
+                generateBtn.disabled = true;
+                variationBtn.disabled = true;
+                emptyState.classList.add('hidden');
+                loadingText.textContent = 'Gerando imagem inédita...';
+                loadingState.classList.remove('hidden');
+                resultImage.classList.add('opacity-0');
+
+                try {
+                    let imageBlob;
+                    try {
+                        // Tenta primeiro o gateway oficial gen.pollinations.ai
+                        imageBlob = await fetchRealImageBlob(urls.primary);
+                    } catch (primaryErr) {
+                        // Fallback automático para image.pollinations.ai se o gateway principal exigir auth ou falhar
+                        loadingText.textContent = 'Conectando servidor alternativo...';
+                        imageBlob = await fetchRealImageBlob(urls.fallback);
+                    }
+
+                    // Libera Blob anterior da memória
+                    if (currentBlobUrl) {
+                        URL.revokeObjectURL(currentBlobUrl);
+                    }
+
+                    currentBlobUrl = URL.createObjectURL(imageBlob);
+                    currentSeed = freshSeed;
+
+                    resultImage.src = currentBlobUrl;
+                    resultImage.classList.remove('hidden');
+                    requestAnimationFrame(() => {
+                        resultImage.classList.remove('opacity-0');
+                    });
+
+                    activeSeedLabel.textContent = currentSeed;
+                    actionBar.classList.remove('hidden');
+                } catch (err) {
+                    if (!currentBlobUrl) {
+                        emptyState.classList.remove('hidden');
+                    }
+                    showMessage('Falha ao gerar imagem agora. Tente novamente em instantes.');
+                } finally {
+                    loadingState.classList.add('hidden');
+                    generateBtn.disabled = false;
+                    variationBtn.disabled = false;
+                }
+            }
+
+            // Envio pelo botão ou tecla Enter
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                generateImage(promptInput.value);
+            });
+
+            promptInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    generateImage(promptInput.value);
+                }
+            });
+
+            // Gera nova variação com nova seed
+            variationBtn.addEventListener('click', () => {
+                const promptToUse = promptInput.value.trim() || lastPrompt;
+                generateImage(promptToUse);
+            });
+
+            // Download direto instantâneo usando o Blob já carregado em memória
+            downloadBtn.addEventListener('click', () => {
+                if (!currentBlobUrl) return;
+
+                const link = document.createElement('a');
+                link.href = currentBlobUrl;
+                link.download = `pixelgen-${currentSeed || Date.now()}.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+        });
+    </script>
 </body>
 </html>
